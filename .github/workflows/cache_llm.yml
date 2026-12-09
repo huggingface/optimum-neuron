@@ -1,22 +1,8 @@
 name: Optimum neuron LLM inference cache builder
 
 on:
-  # Manual trigger
+  # Manual trigger only
   workflow_dispatch:
-
-  # For branch and tag pushes
-  push:
-    tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+'
-  pull_request:
-    branches: [ main ]
-    paths:
-      - '.github/workflows/cache_llm.yml'
-      - 'tools/cache/auto_fill_llm_cache.py'
-
-  # Daily scheduled run
-  schedule:
-    - cron: '0 0 * * *'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name || github.run_id }}
