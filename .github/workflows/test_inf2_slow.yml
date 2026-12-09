@@ -1,44 +1,8 @@
 name: Optimum neuron / Test INF2 Transformers inference & pipelines (slow)
 
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'pyproject.toml'
-      - 'optimum/commands/export/neuronx.py'
-      - 'optimum/exporters/**.py'
-      - 'optimum/neuron/cache/**.py'
-      - 'optimum/neuron/modeling_base.py'
-      - 'optimum/neuron/modeling_traced.py'
-      - 'optimum/neuron/models/inference/bert/**.py'
-      - 'optimum/neuron/models/inference/clip/**.py'
-      - 'optimum/neuron/models/inference/t5/**.py'
-      - 'optimum/neuron/models/inference/whisper/**.py'
-      - 'optimum/neuron/models/inference/yolos/**.py'
-      - 'optimum/neuron/pipelines/transformers/**.py'
-      - 'optimum/neuron/utils/**.py'
-      - 'tests/inference/transformers/**.py'
-      - '.github/workflows/test_inf2_slow.yml'
-  pull_request:
-    branches: [ main ]
-    paths:
-      - 'pyproject.toml'
-      - 'optimum/commands/export/neuronx.py'
-      - 'optimum/exporters/**.py'
-      - 'optimum/neuron/cache/**.py'
-      - 'optimum/neuron/modeling_base.py'
-      - 'optimum/neuron/modeling_traced.py'
-      - 'optimum/neuron/models/inference/bert/**.py'
-      - 'optimum/neuron/models/inference/clip/**.py'
-      - 'optimum/neuron/models/inference/t5/**.py'
-      - 'optimum/neuron/models/inference/whisper/**.py'
-      - 'optimum/neuron/models/inference/yolos/**.py'
-      - 'optimum/neuron/pipelines/transformers/**.py'
-      - 'optimum/neuron/utils/**.py'
-      - 'tests/inference/transformers/**.py'
-      - '.github/workflows/test_inf2_slow.yml'
-  schedule:
-    - cron: "0 1 * * *"  # every day at 01:00 UTC
+  # Manual trigger only
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name || github.run_id }}

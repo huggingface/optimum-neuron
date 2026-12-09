@@ -1,22 +1,8 @@
 name: Optimum neuron SD inference cache builder
 
 on:
-  # Manual trigger
+  # Manual trigger only
   workflow_dispatch:
-
-  # For branch and tag pushes
-  push:
-    tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+'
-  pull_request:
-    branches: [ main ]
-    paths:
-      - 'tools/cache/auto_fill_diffusion_cache.py'
-      - '.github/workflows/cache_diffusion.yml'
-
-  # Weekly scheduled run
-  schedule:
-    - cron: '0 0 * * 6'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name || github.run_id }}
